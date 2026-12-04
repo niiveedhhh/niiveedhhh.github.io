@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>root@portfolio:~#</title>
+  <style>
+    :root {
+      --bg-color: #0a0a0a;
+      --terminal-bg: rgba(12, 16, 12, 0.92);
+      --green: #00ff41;
+      --dark-green: #008f11;
+      --text-muted: #888;
+      --border: #1f3a1f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--green);
+      font-family: 'Courier New', Courier, monospace;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Matrix Rain Canvas */
+    #matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.25;
+    }
+
+    /* Main Terminal Container */
+    .terminal {
+      width: 100%;
+      max-width: 850px;
+      background: var(--terminal-bg);
+      border: 1px solid var(--green);
+      border-radius: 6px;
+      box-shadow: 0 0 25px rgba(0, 255, 65, 0.2);
+      overflow: hidden;
+    }
+
+    /* Window Title Bar */
+    .terminal-header {
+      background: #141c14;
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+
+    .title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Terminal Body */
+    .terminal-body {
+      padding: 25px;
+    }
+
+    .prompt {
+      color: var(--dark-green);
+      font-weight: bold;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: var(--green);
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin: 10px 0;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+    }
+
+    .section {
+      margin-top: 25px;
+      border-top: 1px dashed var(--border);
+      padding-top: 15px;
+    }
+
+    .section-title {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .skill-tag {
+      border: 1px solid var(--dark-green);
+      padding: 6px 10px;
+      background: rgba(0, 255, 65, 0.05);
+      font-size: 0.9rem;
+    }
+
+    /* Projects */
+    .project {
+      margin-bottom: 12px;
+    }
+
+    .project a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid var(--green);
+    }
+
+    .project a:hover {
+      background: var(--green);
+      color: #000;
+    }
+
+    .project p {
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    /* Interactive CLI Input */
+    .cli-input-area {
+      margin-top: 25px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #cli-input {
+      background: transparent;
+      border: none;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 1rem;
+      width: 100%;
+      outline: none;
+    }
+
+    #cli-output {
+      margin-top: 10px;
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="matrix"></canvas>
+
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="buttons">
+        <div class="btn red"></div>
+        <div class="btn yellow"></div>
+        <div class="btn green"></div>
+      </div>
+      <div class="title">guest@kali-linux: ~/portfolio</div>
+      <div></div>
+    </div>
+
+    <div class="terminal-body">
+      <div><span class="prompt">root@system:~$</span> ./init_profile.sh</div>
+      <h1 id="typing-name"></h1>
+      <p id="bio-text">Ethical Hacker | Penetration Tester | Bug Bounty Hunter. Securing systems by breaking them first.</p>
+
+      <!-- Skills Section -->
+      <div class="section">
+        <div class="section-title">[+] ARSENAL &amp; SKILLS</div>
+        <div class="skills-grid">
+          <div class="skill-tag">&gt; Web App Pentesting</div>
+          <div class="skill-tag">&gt; Network Exploitation</div>
+          <div class="skill-tag">&gt; Python / Bash / C</div>
+          <div class="skill-tag">&gt; Reverse Engineering</div>
+          <div class="skill-tag">&gt; Burp Suite &amp; Metasploit</div>
+          <div class="skill-tag">&gt; OSINT &amp; Recon</div>
+        </div>
+      </div>
+
+      <!-- Projects / Writeups Section -->
+      <div class="section">
+        <div class="section-title">[+] RECENT OPERATIONS &amp; CVEs</div>
+        <div class="project">
+          <a href="#">[01] AutoRecon-X</a>
+          <p>Automated subdomain enumeration and vulnerability scanner written in Python.</p>
+        </div>
+        <div class="project">
+          <a href="#">[02] CVE-2025-XXXX Writeup</a>
+          <p>Authentication bypass discovered in an open-source enterprise dashboard.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Command Line -->
+      <div class="section">
+        <div class="section-title">[+] INTERACTIVE SHELL (Type 'help' for commands)</div>
+        <div id="cli-output"></div>
+        <div class="cli-input-area">
+          <span class="prompt">guest@system:~$</span>
+          <input type="text" id="cli-input" placeholder="whoami, contact, socials, clear..." autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Typing Effect
+    const nameText = "HANDLE: 0xCYBER_GHOST";
+    const nameEl = document.getElementById("typing-name");
+    let i = 0;
+
+    function typeWriter() {
+      if (i < nameText.length) {
+        nameEl.innerHTML += nameText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+      } else {
+        nameEl.innerHTML += '<span class="cursor"></span>';
+      }
+    }
+    typeWriter();
+
+    // 2. Interactive Terminal Commands
+    const cliInput = document.getElementById("cli-input");
+    const cliOutput = document.getElementById("cli-output");
+
+    const commands = {
+      help: "Available commands: <b>whoami</b>, <b>socials</b>, <b>contact</b>, <b>pgp</b>, <b>clear</b>",
+      whoami: "Security researcher specializing in offensive security, red teaming, and vulnerability disclosure.",
+      socials: "GitHub: ://github.com | HackerOne: ://hackerone.com | X: @username",
+      contact: "Encrypted comms: ghost@protonmail.com",
+      pgp: "PGP Fingerprint: 4A1B 9C2D 8E7F 0011 2233 4455 6677 8899",
+    };
+
+    cliInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        const input = cliInput.value.trim().toLowerCase();
+        if (input === "clear") {
+          cliOutput.innerHTML = "";
+        } else if (commands[input]) {
+          cliOutput.innerHTML += `<div><span class="prompt">&gt; ${input}:</span> ${commands[input]}</div>`;
+        } else if (input !== "") {
+          cliOutput.innerHTML += `<div><span class="prompt">&gt; ${input}:</span> Command not found. Type 'help'.</div>`;
+        }
+        cliInput.value = "";
+      }
+    });
+
+    // 3. Matrix Rain Background
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*@";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(10, 10, 10, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff41";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 40);
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
