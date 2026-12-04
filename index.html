@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIVED P | Hacker CV</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #00ff41;
+    --light: #aaffaa;
+    --black: #020702;
+}
+
+body {
+    background: #000;
+    color: var(--green);
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 17px 5%;
+    background: rgba(0,0,0,.95);
+    border-bottom: 1px solid var(--green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 12px var(--green);
+}
+
+.nav-links a {
+    color: var(--green);
+    text-decoration: none;
+    margin-left: 15px;
+    font-size: 12px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* BUTTONS */
+
+.controls {
+    text-align: center;
+    padding: 20px;
+}
+
+.btn {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 12px 20px;
+    margin: 5px;
+    cursor: pointer;
+    font-family: monospace;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--green);
+    color: black;
+    box-shadow: 0 0 20px var(--green);
+}
+
+/* CV PAGES */
+
+.cv-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 25px auto;
+    padding: 20mm 18mm;
+    background: rgba(0,12,2,.97);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 20px #00ff4133;
+    position: relative;
+    overflow: hidden;
+}
+
+.cv-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 15px var(--green);
+}
+
+.page-number {
+    position: absolute;
+    bottom: 12mm;
+    right: 18mm;
+    font-size: 12px;
+    color: #559955;
+}
+
+.top-label {
+    color: #559955;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.name {
+    font-size: 38px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px var(--green);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--light);
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.profile-photo {
+    width: 125px;
+    height: 145px;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 2px solid var(--green);
+    box-shadow: 0 0 15px #00ff4166;
+    border-radius: 8px;
+}
+
+.contact {
+    color: var(--light);
+    font-size: 12px;
+    line-height: 2.2;
+    margin-top: 15px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    margin: 22px 0;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px var(--green);
+    letter-spacing: 2px;
+}
+
+.content {
+    color: var(--light);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.edu-title {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.edu-item {
+    margin-bottom: 20px;
+}
+
+.list {
+    list-style: none;
+    color: var(--light);
+    font-size: 13px;
+    line-height: 2.5;
+}
+
+.list li::before {
+    content: "> ";
+    color: var(--green);
+}
+
+.card {
+    border: 1px solid #087d25;
+    background: rgba(0,255,65,.035);
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.label {
+    color: #559955;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.value {
+    color: var(--light);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.declaration {
+    border-left: 2px solid var(--green);
+    padding: 15px;
+    background: rgba(0,255,65,.04);
+    color: var(--light);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.signature {
+    margin-top: 75px;
+    width: 200px;
+    border-top: 1px solid var(--green);
+    padding-top: 12px;
+}
+
+.signature strong {
+    font-size: 18px;
+    text-shadow: 0 0 8px var(--green);
+}
+
+.footer {
+    position: absolute;
+    bottom: 12mm;
+    left: 18mm;
+    font-size: 10px;
+    color: #559955;
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    .cv-page {
+        width: 95%;
+        min-height: 850px;
+        padding: 35px 22px;
+        margin: 15px auto;
+    }
+
+    .name {
+        font-size: 27px;
+        letter-spacing: 3px;
+    }
+
+    .profile-photo {
+        width: 105px;
+        height: 125px;
+    }
+
+    .nav-links a {
+        margin-left: 5px;
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+}
+
+/* PRINT AS 3 A4 PAGES */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        background: #000 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    #matrix, nav, .controls {
+        display: none !important;
+    }
+
+    .cv-page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 20mm 18mm;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+    }
+
+    .cv-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+    <div class="logo">NIIVEEDHHH</div>
+    <div class="nav-links">
+        <a href="#page1">PAGE 1</a>
+        <a href="#page2">PAGE 2</a>
+        <a href="#page3">PAGE 3</a>
+    </div>
+</nav>
+
+<div class="controls">
+    <button class="btn" onclick="window.print()">
+        DOWNLOAD / PRINT CV
+    </button>
+</div>
+
+<!-- ================= PAGE 1 ================= -->
+
+<div class="cv-page" id="page1">
+
+    <div class="top-label">
+        // PERSONAL PORTFOLIO & CURRICULUM VITAE
+    </div>
+
+    <div class="profile">
+
+        <div>
+            <h1 class="name">NIVED P</h1>
+
+            <p class="subtitle">
+                [ STUDENT | JOB SEEKER ]
+            </p>
+
+            <div class="contact">
+                <div>☎ 9947072301</div>
+                <div>✉ niiveedhhh@gmail.com</div>
+                <div>⌖ Kanikunnu, Taliparamba</div>
+            </div>
+        </div>
+
+        <img
+            src="1000133753.png"
+            class="profile-photo"
+            alt="Nived P Profile Photo"
+        >
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        01. CAREER OBJECTIVE
+    </h2>
+
+    <div class="card">
+        <p class="content">
+            Motivated and responsible student seeking a
+            part-time position at KFC. Eager to gain work
+            experience, learn new skills, and contribute
+            positively to the team while balancing work
+            responsibilities with studies.
+        </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        02. EDUCATION
+    </h2>
+
+    <div class="edu-item">
+        <p class="edu-title">
+            Diploma in Computer Engineering
+        </p>
+        <p class="content">
+            Currently Pursuing
+            <br>
+            E. K. Nayanar Memorial Government Polytechnic College,
+            Trikaripur
+        </p>
+    </div>
+
+    <div class="edu-item">
+        <p class="edu-title">
+            Higher Secondary Education (12th)
+        </p>
+        <p class="content">
+            Government HSS Morazha
+        </p>
+    </div>
+
+    <div class="edu-item">
+        <p class="edu-title">
+            Secondary School Education (10th)
+        </p>
+        <p class="content">
+            Moothedath Higher Secondary School,
+            Taliparamba
+        </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="content">
+        > EDUCATION AND PROFESSIONAL PROFILE
+    </p>
+
+    <div class="page-number">01 / 03</div>
+
+    <div class="footer">
+        NIIVEEDHHH // PERSONAL CV
+    </div>
+
+</div>
+
+
+<!-- ================= PAGE 2 ================= -->
+
+<div class="cv-page" id="page2">
+
+    <div class="top-label">
+        // EXPERIENCE & PROFESSIONAL ABILITIES
+    </div>
+
+    <h2 class="section-title">
+        03. EXPERIENCE
+    </h2>
+
+    <div class="card">
+
+        <p class="edu-title">
+            FRESHER
+        </p>
+
+        <p class="content">
+            Eager to learn and gain practical work experience.
+        </p>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        04. SKILLS
+    </h2>
+
+    <div class="card">
+
+        <ul class="list">
+            <li>Teamwork and Cooperation</li>
+            <li>Quick Learner</li>
+            <li>Responsible and Punctual</li>
+            <li>Willingness to Learn</li>
+            <li>Ability to Work in a Fast-Paced Environment</li>
+        </ul>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        05. LANGUAGES
+    </h2>
+
+    <div class="card">
+
+        <p class="value">
+            <span class="edu-title">01.</span>
+            Malayalam
+        </p>
+
+        <p class="value">
+            <span class="edu-title">02.</span>
+            English
+        </p>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        06. AVAILABILITY
+    </h2>
+
+    <div class="card">
+
+        <p class="label">WORK SCHEDULE</p>
+
+        <p class="value">
+            Available for Part-Time Work:
+            <strong style="color:#00ff41">Evenings</strong>
+        </p>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="content">
+        > MOTIVATED TO LEARN, WORK AND GROW.
+    </p>
+
+    <div class="page-number">02 / 03</div>
+
+    <div class="footer">
+        NIIVEEDHHH // PERSONAL CV
+    </div>
+
+</div>
+
+
+<!-- ================= PAGE 3 ================= -->
+
+<div class="cv-page" id="page3">
+
+    <div class="top-label">
+        // PERSONAL INFORMATION & DECLARATION
+    </div>
+
+    <h2 class="section-title">
+        07. PERSONAL DETAILS
+    </h2>
+
+    <div class="card">
+
+        <div style="margin-bottom:22px">
+            <p class="label">FULL NAME</p>
+            <p class="value">NIVED P</p>
+        </div>
+
+        <div style="margin-bottom:22px">
+            <p class="label">PHONE NUMBER</p>
+            <p class="value">9947072301</p>
+        </div>
+
+        <div style="margin-bottom:22px">
+            <p class="label">EMAIL ADDRESS</p>
+            <p class="value">niiveedhhh@gmail.com</p>
+        </div>
+
+        <div>
+            <p class="label">LOCATION</p>
+            <p class="value">
+                Kanikunnu, Taliparamba
+            </p>
+        </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        08. DECLARATION
+    </h2>
+
+    <div class="declaration">
+
+        I hereby declare that the information provided
+        above is true and correct to the best of my knowledge.
+
+    </div>
+
+    <div class="signature">
+
+        <strong>NIVED P</strong>
+
+        <p class="label" style="margin-top:10px">
+            NAME / SIGNATURE
+        </p>
+
+    </div>
+
+    <div class="divider" style="margin-top:80px"></div>
+
+    <p class="content" style="text-align:center">
+        [ THANK YOU FOR CONSIDERING MY APPLICATION ]
+    </p>
+
+    <p style="
+        text-align:center;
+        margin-top:35px;
+        font-size:20px;
+        letter-spacing:4px;
+        text-shadow:0 0 12px #00ff41;
+    ">
+        NIIVEEDHHH
+    </p>
+
+    <div class="page-number">03 / 03</div>
+
+    <div class="footer">
+        NIIVEEDHHH // PERSONAL CV
+    </div>
+
+</div>
+
+
+<script>
+
+// NEON GREEN DIGITAL GRID BACKGROUND
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let particles = [];
+
+function resize() {
+
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    particles = Array.from({length:65}, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 0.7 + 0.2
+    }));
+
+}
+
+function draw() {
+
+    ctx.clearRect(0,0,width,height);
+
+    ctx.fillStyle = "#020702";
+    ctx.fillRect(0,0,width,height);
+
+    // DIGITAL GRID
+
+    ctx.strokeStyle = "rgba(0,255,65,0.12)";
+    ctx.lineWidth = 1;
+
+    for(let x=0; x<width; x+=45) {
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,height);
+        ctx.stroke();
+    }
+
+    for(let y=0; y<height; y+=45) {
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(width,y);
+        ctx.stroke();
+    }
+
+    // PARTICLES
+
+    particles.forEach(p => {
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+
+        ctx.fillStyle = "#00ff41";
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = "#00ff41";
+        ctx.fill();
+
+        p.y -= p.speed;
+
+        if(p.y < 0) {
+            p.y = height;
+            p.x = Math.random()*width;
+        }
+
+    });
+
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(draw);
+}
+
+resize();
+window.addEventListener("resize",resize);
+draw();
+
+</script>
+
+</body>
+</html>
